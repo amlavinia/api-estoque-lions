@@ -6,7 +6,8 @@ import { criarErro } from "./utils/criarErro.js";
 import AuthService from "./services/auth.service.js";
 import UsuarioService from "./services/usuario.service.js";
 import produtoRepository from "./repositories/produto.repository.js";
-    import ProdutoService from "./services/produto.service.js";
+import ProdutoService from "./services/produto.service.js";
+import MovimentacaoService from "./services/movimentacao.service.js";
 
 const app = express();
 
@@ -66,7 +67,7 @@ app.post("/produto", autenticar, async (req, res, next) => {
         const produto = await ProdutoService.cadastrar(dados);
 
         return res.status(201).json(produto);
-    catch (error){
+    } catch (error){
         console.error(error);
         return next(error);
     }
@@ -81,6 +82,23 @@ app.get("/produto", autenticar, async (req, res, next) => {
         console.error(error);
         return next(error);
     }
+});
+
+// rotas de movimentação de produtos
+
+app.post("/movimentacao", autenticar, async (req, res, next) => {
+    try {
+        const dados = req.body;
+        const usuarioId = req.usuario.id;
+        
+        const movimentacao = await MovimentacaoService.cadastrar(dados, usuarioId);
+        return res.status(201).json(movimentacao);
+
+    } catch (error) {
+        console.error(error);
+        return next(error);
+    
+ }    
 });
 
 

@@ -1,0 +1,56 @@
+import MovimentacaoRepository from '../repositories/movimentacao.repository.js';
+import Movimentacao from '../repositories/movimentacao.repository.js';
+import ProdutoRepository from '../repositories/produto.repository.js';
+
+import { criarErro } from '../utils/criarErro.js';
+
+async function cadastrar(dados, _ususarioId) {
+    const produto = await ProdutoRepository.consultarPorId(dados.produtoId);
+
+    if (!Produto) {
+        throw criarErro("Produto não cadastrado", 404);
+    }
+
+    let novaQuantidade;
+
+    if (dados.tipo === 'ENTRADA') {
+        novaQuantidade = produto.quantidade + dados.quantidade;
+    } else {
+        novaQuantidade = produto.quantidade - dados.quantidade;
+    }
+
+    if (novaQuantidade < 0) {
+        throw criarErro("Quantidade insuficiente em estoque", 400);
+    }
+
+    const novaMovimentacao = {
+        produtoId: dados.produtoId,
+        usuarioId: _usuarioId,
+        tipo: dados.tipo,
+        quantidade: dados.quantidade,
+    };
+
+    const movimentacao = await MovimentacaoRepository.cadastrar(novaMovimentacao);
+
+    if (movimentacao) {
+        // atualizar a quantidade do produto no estoque
+        await ProdutoRepository.atualizarPorId(
+            dados.produtoId,
+            { quantidade: novaQuantidade }
+        );
+    }
+
+    return movimentacao;
+
+}
+
+async function listar() {
+    return await MovimentacaoRepository.listar();
+}
+
+const MovimentacaoService = {
+    cadastrar,
+    listar
+};
+
+export default MovimentacaoService;
