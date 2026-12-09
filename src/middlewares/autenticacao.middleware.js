@@ -1,5 +1,4 @@
-import jwt from 'jasonwebtoken';
-
+import jwt from 'jsonwebtoken';
 import { criarErro } from '../utils/criarErro.js';
 
 function autenticar(req, res, next) {
