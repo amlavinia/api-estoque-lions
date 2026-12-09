@@ -31,6 +31,7 @@ app.post("/usuario", async (req, res, next) => {
 
         return res.status(201).json({ usuario });
     } catch (error) {
+        console.error(error);
         return next(error);
     }
 });
@@ -50,14 +51,6 @@ app.post("/login", async (req, res, next) => {
     }
 });
 
-// rota de usuario
-app.post("/usuario", async (req, res, next) => {
-});
-
-
-// rota de login
-app.post("/login", async (req, res, next) => {
-});
 
 // rota de produtos
 app.post("/produto", autenticar, async (req, res, next) => {
