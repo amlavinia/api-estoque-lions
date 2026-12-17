@@ -70,7 +70,7 @@ app.get("/produto", autenticar, async (req, res, next) => {
     try {
         const produtos = await ProdutoService.listar();
 
-        return res.json(200).json(produtos);
+        return res.status(200).json(produtos);
     } catch (error) {
         console.error(error);
         return next(error);

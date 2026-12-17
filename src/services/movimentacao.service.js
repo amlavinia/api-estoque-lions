@@ -7,7 +7,7 @@ import { criarErro } from '../utils/criarErro.js';
 async function cadastrar(dados, _ususarioId) {
     const produto = await ProdutoRepository.consultarPorId(dados.produtoId);
 
-    if (!Produto) {
+    if (!produto) {
         throw criarErro("Produto não cadastrado", 404);
     }
 
@@ -27,7 +27,7 @@ async function cadastrar(dados, _ususarioId) {
         produtoId: dados.produtoId,
         usuarioId: _usuarioId,
         tipo: dados.tipo,
-        quantidade: dados.quantidade,
+        quantidade: dados.quantidade
     };
 
     const movimentacao = await MovimentacaoRepository.cadastrar(novaMovimentacao);
